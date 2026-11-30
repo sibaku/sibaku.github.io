@@ -7,11 +7,11 @@ function run(containerId, appContext) {
     const dataPaths = [
         {
             path: "./page_data/japanese/kanji_cooccurrence/graph_filtered_0_10.json",
-            name: "Co-Occurrence > 10",
+            name: "Co-Occurrence >= 10",
         },
         {
             path: "./page_data/japanese/kanji_cooccurrence/graph_filtered_0_20.json",
-            name: "Co-Occurrence > 20",
+            name: "Co-Occurrence >= 20",
         },
         {
             path: "./page_data/japanese/kanji_cooccurrence/graph_filtered_0_30.json",
