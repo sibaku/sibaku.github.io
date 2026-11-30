@@ -1,0 +1,80 @@
+.graph-container {
+    width: 70%;
+    height: 100%;
+    display: flex;
+    border: 1px solid black;
+    background-color: white;
+
+}
+
+.graph-content-container {
+    width: 100%;
+    max-height: 90%;
+    flex: 1 1 auto;
+
+    display: flex;
+
+}
+
+.graph-option-container {
+    width: 30%;
+    height: 100%;
+    margin: 10px;
+}
+
+.app {
+    width: 100%;
+    height: 600px;
+    box-sizing: content-box;
+    display: flex;
+    flex-direction: column;
+}
+
+.graph-info .graph-info-co-section {
+    overflow-y: scroll;
+
+    flex: 1 1 auto;
+    width: 100%;
+    /* height: 0px; */
+    margin-bottom: 15px;
+}
+
+.graph-info-element {
+    border-bottom: solid 1px black;
+    margin-bottom: 10px;
+}
+
+.graph-info>div {
+    flex: none;
+}
+
+.graph-info>input {
+    flex: none;
+}
+
+.graph-select_data {
+    flex: none;
+}
+
+.graph-info {
+    display: flex;
+    flex-direction: column;
+
+    height: 100%;
+    overflow: auto;
+}
+
+.graph-cooc-entry:nth-child(odd) {
+    background-color: lightgray;
+    padding: 5px;
+}
+
+.graph-select-data {
+    padding: 10px;
+    max-height: 10%;
+    flex: none;
+}
+
+.graph-select-data label {
+    padding-right: 10px;
+}

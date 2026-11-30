@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanji Co-Occurrence</title>
+    <link href="/site/styles/extern/prism-dark.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/site/styles/extern/katex/katex.min.css">
+    <link rel="stylesheet" href="/site/styles/extern/github-markdown.css">
+    
+    
+    <link rel="stylesheet" href="/site/styles/style_kanji_cooccurrence.css">
+    
+    
+
+    <script>
+        function openNav() {
+            document.getElementById("navigation").style.width = "30%";
+            document.getElementById("content").style.marginLeft = "30%";
+        }
+
+        function closeNav() {
+            document.getElementById("navigation").style.width = "0";
+            document.getElementById("content").style.marginLeft = "0";
+        }
+    </script>
+
+    <link rel="stylesheet" href="/site/styles/post.css">
+
+    
+
+    
+
+<script>
+    const App = {
+        basePath : "/site/"
+    };
+</script>
+
+</head>
+
+<body>
+
+    <div id="header">
+    </div>
+
+    <div id="navigation">
+        <div class="navigationBase">
+            <div class="navigationBaseEntry"> <a href="/site/">Home</a></div>
+            <div class="navigationBaseEntry"><a href="/site/all_pages/">All pages</a></div>
+        </div>
+    </div>
+
+    <div id="content">
+
+        <h1>Kanji Co-Occurrence visualization</h1>
+<p>Below you can find an interactive visualization of Japanese Kanji and how often and in what way they co-occur with other Kanji. You can click (and drag around) nodes in the graph, which will also display information about the selected Kanji. You can also type in/paste a Kanji in the search field. If it exists, it will be shown.</p>
+<p>The data was computed from the amazing JMdict project data, which you can read more about <a href="https://www.edrdg.org/dokuwiki/doku.php?id=wiki_index.php_jmdict-edict_dictionary_project">here</a>.</p>
+<p>Below the visualizer, you can find more information about the datasets you can select and what various aspects of the graph mean. The most important visual signifiers are: Node size corresponds to number of times a Kanji appeared in all words. Edge sizes correspond to the number of times, two connected Kanji occurred together. The color showcases, how many connections a Kanji has.</p>
+<div id="cooccurrence" class="app"></div>
+<script> 
+            import("/site/scripts/kanji_cooccurrence/main.js").then((Module) => {
+            const appContext = {"basePath":"/site/","filePathStem":"/pages/languages/japanese/kanji_cooccurrence/kanji_cooccurence"};
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", ()=> {
+                    Module.run("cooccurrence", appContext);
+                });
+            } else {
+                Module.run("cooccurrence", appContext);
+            }
+             })
+            </script>
+<h2>Information about the visualizer</h2>
+<p>The following will explain aspects about the visualizer, that might no be obvious.</p>
+<h3>Dataset and processing</h3>
+<p>As mentioned above, the <a href="https://www.edrdg.org/dokuwiki/doku.php?id=wiki_index.php_jmdict-edict_dictionary_project">JMdict</a> dictionary was used to compute all data.</p>
+<p>For each Kanji reading, all Kanji were extracted and then processed. This way, the number of times a Kanji occurred was counted, as well as which Kanji it occurs together with. No weighting was done, for example based on distance in a word.</p>
+<p>As an example. Consider the words 大学, 大学生 and 生活. Here, 大 occurs 2 times with 学 and 1 time with 生. The same is true for 学 with 大 and 生. 活 appears only 1 time with 生. This process is done for all words in the dictionary.</p>
+<p>There were two kinds of filters:</p>
+<ol>
+<li>Entry filters</li>
+<li>Threshold filters</li>
+</ol>
+<h4>Entry filters</h4>
+<p>Some entries were skipped, due to belonging to certain categories. For this application, all entries tagged &quot;rude or X-rated&quot; were removed. This was everything for the dataset just labeled &quot;Co-Occurrence...&quot; that you can select in the visualizer.</p>
+<p>For datasets labeled &quot;Filtered ...&quot;, additional tags were removed. Here is the complete list, according to the JMdict tags:</p>
+<ul>
+<li>company name</li>
+<li>given name or forename, gender not specified</li>
+<li>organization name</li>
+<li>full name of a particular person</li>
+<li>proverb</li>
+<li>quotation</li>
+<li>family or surname</li>
+<li>unclassified name</li>
+<li>work of art, literature, music, etc. name</li>
+<li>abbreviation</li>
+<li>creature</li>
+<li>document</li>
+<li>group</li>
+<li>product name</li>
+<li>ship name</li>
+<li>rude or X-rated term (not displayed in educational software)</li>
+<li>idiomatic expression</li>
+</ul>
+<p>This might still miss some expressions or special words, but not all of them are tagged.</p>
+<p>The reason for that is that various names such as for people, works of art or organizations utilize a lot of similar Kanji, which skews the results, but might also be interesting for comparison. For example, 学 changes quite a bit after this filter, probably due to many medical organizations being removed.</p>
+<p>This list is arbitrary, of course. For example, I left in place names or train stations. My rationale being, that you would also see these words when traveling. You probably could make a similar argument for names of people, but I chose to leave those out. This is not a scientific study, so my criteria are pretty arbitrary.</p>
+<h4>Threshold filters</h4>
+<p>These were simple checks, whether a node (Kanji) or an edge (Kanji-Kanji co-occurrence) occurs more than a specified number of times.</p>
+<p>This is mainly due to performance and readability considerations, as two many nodes and edges create noise. This does of course loose some information.</p>
+<p>If a Kanji is removed this way, no co-occurrence involving it will be computed, so it won't show either as a node or an edge in the graph.
+If two Kanji appear less frequently than the threshold, the co-occurrence will be removed, so no edge between these two Kanji is shown.</p>
+<p>Additionally, only Kanji that appear in a co-occurrence will be included in the graph, so no singular free-floating Kanji.</p>
+<p>For the selectable datasets, only the edge threshold was used. You can see how high that threshold is in the names. For example, if the threshold was 10, the name will be &quot;... &gt;= 10&quot;.</p>
+<p>The sets with a threshold of 5 are labeled with a warning, as they are pretty large and might cause lag on you hardware, so be aware of that.</p>
+<h3>Visualization</h3>
+<p>Each node (Kanji) is sized according to how often the Kanji occurs overall.</p>
+<p>Edges are sized according to how many occurrences they represent.</p>
+<p>Colors are chosen to represent for each node, how many connections there are, according to the Viridis palette shown below:</p>
+<p><img src="/site/images/viridis.png" alt="Viridis color palette" class="figure"></p>
+<p>All weighting values are normalized for each graph, so they are not absolutely comparable, just relatively.</p>
+
+
+        <div id="footer">
+
+        </div>
+    </div>
+
+    <button onclick="topFunction()" id="scrollUpButton" title="Go to top">Top</button>
+
+    <script>
+        // Get the button
+        let mybutton = document.getElementById("scrollUpButton");
+
+        // When the user scrolls down 20px from the top of the document, show the button
+        window.onscroll = function () { scrollFunction() };
+
+        function scrollFunction() {
+            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+                mybutton.style.display = "block";
+            } else {
+                mybutton.style.display = "none";
+            }
+        }
+
+        // When the user clicks on the button, scroll to the top of the document
+        function topFunction() {
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        }
+    </script>
+</body>
+
+</html>
